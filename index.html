@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prime Motors | Concesionaria Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="brand"><span>PM</span> Prime Motors</div>
+  <nav><a href="#catalogo">Catálogo</a><a href="#marcas">Marcas</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+  <a class="nav-cta" href="https://wa.me/59899366787" target="_blank">WhatsApp</a>
+</header>
+
+<section class="hero" style="background-image: linear-gradient(90deg, rgba(0,0,0,.90), rgba(0,0,0,.35)), url('assets/a_sleek_cinematic_dark_automotive_advertisement_s.png');">
+  <div class="hero-content reveal">
+    <p class="eyebrow">Concesionaria premium multimarca</p>
+    <h1>Elegí tu próximo auto con una experiencia digital de alto nivel.</h1>
+    <p>Catálogo interactivo, galerías modernas, ficha de cada vehículo, consulta directa por WhatsApp y reserva de test drive.</p>
+    <div class="hero-actions"><a href="#catalogo" class="btn primary">Ver vehículos</a><a href="#contacto" class="btn ghost">Agendar visita</a></div>
+  </div>
+  <div class="hero-card reveal"><strong>Demo premium</strong><span>Ford · Chevrolet · BMW</span><small>Diseño moderno para automotoras que quieren vender mejor.</small></div>
+</section>
+
+<section class="stats reveal">
+  <div><strong>3</strong><span>Marcas cargadas</span></div><div><strong>6</strong><span>Modelos destacados</span></div><div><strong>+50</strong><span>Fotos reales</span></div><div><strong>24/7</strong><span>Consultas online</span></div>
+</section>
+
+<section id="marcas" class="section reveal">
+  <div class="section-head"><p class="eyebrow">Marcas</p><h2>Explorá por marca</h2></div>
+  <div class="filters"><button class="filter active" data-brand="Todos">Todos</button><button class="filter" data-brand="Ford">Ford</button><button class="filter" data-brand="Chevrolet">Chevrolet</button><button class="filter" data-brand="BMW">BMW</button></div>
+</section>
+
+<section id="catalogo" class="section catalog reveal">
+  <div class="section-head"><p class="eyebrow">Catálogo interactivo</p><h2>Vehículos destacados</h2><input id="search" placeholder="Buscar por modelo o marca..." /></div>
+  <div id="carGrid" class="grid"></div>
+</section>
+
+<section id="experiencia" class="experience reveal">
+  <div><p class="eyebrow">Experiencia premium</p><h2>Más que una lista de autos: una web pensada para vender.</h2><p>El cliente puede navegar por marca, abrir galerías, revisar detalles y contactarse en segundos. Ideal para mostrar stock, generar confianza y captar consultas.</p></div>
+  <div class="features"><article>Galería fullscreen</article><article>Filtros por marca</article><article>Botón WhatsApp</article><article>Test drive online</article></div>
+</section>
+
+<section id="contacto" class="contact reveal">
+  <div><p class="eyebrow">Contacto</p><h2>Agendá una visita o test drive</h2><p>Completá tus datos y un asesor se comunica contigo.</p></div>
+  <form onsubmit="event.preventDefault(); alert('Solicitud enviada. En la web final esto puede ir directo a WhatsApp o email.');">
+    <input placeholder="Nombre" required><input placeholder="Teléfono" required><select><option>Vehículo de interés</option><option>Ford F-150 Raptor</option><option>Ford Territory Titanium</option><option>Chevrolet Tracker RS</option><option>Chevrolet Onix Plus</option><option>BMW X3</option><option>BMW iX3</option></select><button class="btn primary">Solicitar contacto</button>
+  </form>
+</section>
+
+<footer>Prime Motors · Demo web para automotora · Creado por WebStudioLC</footer>
+
+<div id="modal" class="modal"><button id="closeModal">×</button><button id="prev">‹</button><img id="modalImg" alt="Vehículo"><button id="next">›</button><p id="modalTitle"></p></div>
+<script>const CARS = [{"brand": "Ford", "model": "F-150 Raptor", "price": "USD 119.900", "tag": "Pickup premium", "year": "2026", "km": "0 km", "engine": "3.5 V6 EcoBoost", "trans": "Automática", "images": ["D_NQ_NP_2X_611688-MLU113063915633_062026-F.webp", "D_NQ_NP_2X_636665-MLU111937595754_062026-F.webp", "D_NQ_NP_2X_714482-MLU113062583157_062026-F.webp", "D_NQ_NP_2X_873335-MLU113064987771_062026-F.webp", "D_NQ_NP_2X_971561-MLU111963254400_062026-F.webp"]}, {"brand": "Ford", "model": "Territory Titanium", "price": "USD 48.900", "tag": "SUV familiar", "year": "2026", "km": "0 km", "engine": "1.5 Turbo", "trans": "Automática", "images": ["D_NQ_NP_718126-MLU113101098091_062026-L.webp", "D_NQ_NP_730419-MLU113102104873_062026-L.webp", "D_NQ_NP_818161-MLU113102074681_062026-L.webp", "D_NQ_NP_834757-MLU113102074701_062026-L.webp", "D_NQ_NP_918600-MLU111972480536_062026-L.webp", "D_NQ_NP_927966-MLU113101363417_062026-L.webp", "D_Q_NP_2X_612404-MLU113063438797_062026-R.webp"]}, {"brand": "Chevrolet", "model": "Onix Plus LT", "price": "USD 22.900", "tag": "Sedán eficiente", "year": "2026", "km": "0 km", "engine": "1.0 Turbo", "trans": "Manual/Auto", "images": ["D_NQ_NP_2X_630033-MLU106420513491_022026-F.webp", "D_NQ_NP_2X_712991-MLU106420513463_022026-F.webp", "D_NQ_NP_2X_736887-MLU106420513479_022026-F.webp", "D_NQ_NP_2X_844707-MLU106420513451_022026-F.webp", "D_Q_NP_2X_904073-MLU106420513471_022026-R.webp"]}, {"brand": "Chevrolet", "model": "Tracker RS", "price": "USD 38.900", "tag": "SUV deportiva", "year": "2026", "km": "0 km", "engine": "1.2 Turbo", "trans": "Automática", "images": ["D_NQ_NP_2X_644152-MLU112207185870_062026-F.webp", "D_NQ_NP_2X_678205-MLU110411591514_052026-F.webp", "D_NQ_NP_2X_681850-MLU112207185854_062026-F.webp", "D_NQ_NP_2X_698272-MLU110411591524_052026-F.webp", "D_NQ_NP_2X_749602-MLU112207185868_062026-F.webp", "D_NQ_NP_2X_799270-MLU110411591516_052026-F.webp", "D_NQ_NP_2X_810869-MLU111415727145_052026-F.webp", "D_NQ_NP_2X_887818-MLU110411591540_052026-F.webp"]}, {"brand": "BMW", "model": "iX3 Electric", "price": "USD 89.900", "tag": "SUV eléctrica", "year": "2025", "km": "10.000 km", "engine": "Eléctrico", "trans": "Automática", "images": ["D_NQ_NP_2X_633458-MLU112538334470_062026-F.webp", "D_NQ_NP_2X_639965-MLU112538717720_062026-F.webp", "D_NQ_NP_2X_736208-MLU112538364024_062026-F.webp", "D_NQ_NP_2X_824391-MLU87491911365_072025-F.webp", "D_NQ_NP_2X_907894-MLU87165380016_072025-F.webp"]}, {"brand": "BMW", "model": "X3 M Sport", "price": "USD 84.900", "tag": "SUV premium", "year": "2025", "km": "0 km", "engine": "2.0 TwinPower", "trans": "Automática", "images": ["D_NQ_NP_2X_675922-MLU82862228584_032025-F.webp", "D_NQ_NP_2X_701799-MLU87165320492_072025-F.webp", "D_NQ_NP_2X_707653-MLU83150676751_032025-F.webp", "D_NQ_NP_2X_710522-MLU82862344838_032025-F.webp", "D_NQ_NP_2X_845769-MLU112538363976_062026-F.webp", "D_NQ_NP_2X_874008-MLU87165034196_072025-F.webp", "D_NQ_NP_2X_886679-MLU83150706709_032025-F.webp", "D_NQ_NP_2X_919275-MLU112538835796_062026-F.webp", "D_NQ_NP_2X_933318-MLU83150513645_032025-F.webp", "D_NQ_NP_2X_993780-MLU83150676675_032025-F.webp"]}];</script>
+<script src="script.js"></script>
+</body></html>

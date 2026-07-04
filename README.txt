@@ -1,0 +1,1 @@
+Abrí index.html para ver la demo. Para subir a GitHub/Vercel, subí todo el contenido de esta carpeta.
